@@ -1,0 +1,46 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net48</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <UseWindowsForms>true</UseWindowsForms>
+    <LangVersion>9.0</LangVersion>
+    <!-- TIA Portal / Openness es de 64 bits: compila en x64. -->
+    <Platforms>x64</Platforms>
+    <PlatformTarget>x64</PlatformTarget>
+    <RootNamespace>OpennessG120C</RootNamespace>
+    <AssemblyName>OpennessG120C</AssemblyName>
+    <ApplicationIcon>app.ico</ApplicationIcon>
+    <Version>1.11.3</Version>
+    <AssemblyVersion>1.11.3.0</AssemblyVersion>
+    <FileVersion>1.11.3.0</FileVersion>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- Icono de la ventana (Window Icon="app.ico") -->
+    <Resource Include="app.ico" />
+    <!-- Catalogo de parametros del G120 (ayuda en la pestana Diagnostico) -->
+    <None Include="param_catalog_g120.csv" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="whitelist_g120.csv" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!--
+      Instala SOLO este paquete; el Collaboration Framework arrastra como
+      dependencias el resto de ensamblados de Openness y el resolver.
+      La version 21.* corresponde a TIA Portal V21.
+    -->
+    <PackageReference Include="Siemens.Collaboration.Net.TiaPortal.Openness.Startdrive.Extensions" Version="21.*" />
+    <!-- Grafica de la curva de carga -->
+    <PackageReference Include="OxyPlot.Wpf" Version="2.1.2" />
+    <!--
+      Necesario para usar 'dynamic' en net48 con SDK-style projects.
+      Sin esta referencia el compilador no encuentra CSharpArgumentInfo.Create.
+    -->
+    <PackageReference Include="Microsoft.CSharp" Version="4.7.0" />
+    <!-- Exportar / importar scripts a Excel (.xlsx) sin necesidad de Office -->
+    <PackageReference Include="ClosedXML" Version="0.102.2" />
+  </ItemGroup>
+
+</Project>
